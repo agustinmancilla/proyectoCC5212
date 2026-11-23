@@ -2,7 +2,6 @@
 
 Construimos un grafo de subreddits conectados por audiencia compartida, a partir de un mes de comentarios de Reddit. Sobre ese grafo, Apache Giraph detecta comunidades (Label Propagation) e identifica los subreddits más centrales (PageRank). Con Spark se calcula además qué tan aislada está cada comunidad del resto.
 
-> **Estado (20/11/2026):** pipeline completo ejecutado sobre el mes completo: preprocesamiento, grafo, Giraph (PageRank y Label Propagation), métricas de aislamiento (`metrics.py`) y mapas (`mapas.py`).
 
 
 
@@ -368,12 +367,3 @@ Las 5 comunidades más aisladas y las 5 menos aisladas según el exceso por auto
 - Algunos subreddits chicos quedan en comunidades sin relación temática por pocas conexiones (por ejemplo, ciudades como `Lubbock` o `Pensacola`).
 - `frac_knn` se mide sobre el mismo grafo con el que Label Propagation formó las comunidades, así que es alta por construcción; por eso el aislamiento se mide con `frac_autores`, sobre un grafo que LPA no usó.
 - El exceso por autores no es del todo independiente del tamaño de la comunidad (favorece algo a las grandes, y la razón, a las chicas); por eso los rankings se limitan a comunidades de 20 o más subreddits.
-
-## Pendiente
-
-- [x] `prep.py` y `edges.py` sobre el mes completo (`MIN_AUT=100`)
-- [x] PageRank en Giraph sobre `giraph-knn`
-- [x] Label Propagation en Giraph sobre `giraph-und`
-- [x] Métricas de comunidades (tamaño y aislamiento) con `metrics.py`
-- [x] Exportación de `nodes.csv` y `edges.csv` y mapas con `mapas.py`
-- [ ] Opcional: repetir con septiembre y noviembre de 2012 y comparar el bloque político alrededor de la elección
